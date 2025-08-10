@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Comic Neue', cursive, sans-serif;
+    background: #ffcee8;
+    color: #4b0031;
+    text-align: center;
+    min-height: 100vh;
+    padding: 40px 20px 100px 20px; /* enough bottom padding for button */
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    color: #a7005c;
+    text-shadow: 2px 2px 4px #ff82b0aa;
+  }
+
+  p {
+    font-size: 1.25em;
+    max-width: 700px;
+    margin: 0 auto 60px;
+    white-space: pre-wrap;
+    line-height: 1.5;
+  }
+
+  /* Next button styled and placed below text */
+  .next-button {
+    padding: 16px 50px;
+    font-size: 1.4em;
+    border-radius: 50px;
+    background: #d81e5b;
+    border: none;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(216,30,91,0.6);
+    transition: background 0.3s, transform 0.2s;
+    user-select: none;
+    margin: 0 auto;
+    display: block;
+    max-width: 200px;
+  }
+  .next-button:hover {
+    background: #a41343;
+    transform: scale(1.05);
+    box-shadow: 0 10px 18px rgba(164,19,67,0.8);
+  }
+  .next-button:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 10px rgba(216,30,91,0.4);
+  }
+
+  /* Floating container - absolute to body, behind text */
+  .floating-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 0;
+  }
+
+  /* Balloon shape */
+  .balloon {
+    position: absolute;
+    bottom: -80px;
+    width: 40px;
+    height: 60px;
+    background: radial-gradient(circle at 50% 30%, #ff5a8d, #a7004c);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    filter: drop-shadow(0 2px 2px #800036aa);
+  }
+  .balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: #a7004c;
+    transform: translateX(-50%);
+    border-radius: 1px;
+    filter: drop-shadow(0 1px 1px #800036aa);
+  }
+
+  /* Heart shape */
+  .heart {
+    position: absolute;
+    bottom: -70px;
+    width: 35px;
+    height: 30px;
+    background: #ff2e6f;
+    clip-path: polygon(
+      50% 15%,
+      85% 0,
+      100% 30%,
+      100% 70%,
+      50% 100%,
+      0 70%,
+      0 30%,
+      15% 0
+    );
+    filter: drop-shadow(0 1px 1px #b0003eaa);
+  }
+
+  /* Animation for floating up */
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(-110vh) translateX(20px) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+  <h1>?? Happy Birthday! ??</h1>
+  <p>
+Wishing you a day full of joy, love, and floating balloons, yes I did code this myself w a bit of ai help where I got stuck and stuff oguli baad , I WISH YOU THE HAPPIEST OF BIRTHDAY HAVING YOU IN MY LIFE IS REALLY A BLESSING I AM SOO BLESSED TO HAVE YAA I CAN VENT ,HAVE FUN,CRY,FKIRT EVERYTHING WITH YOU YOU DON’T KNOW HOW MUCH YOU MEAN TO ME YOU DID ACTUALLY HELP ME A LOT TO MOVE ON AND STUFF THANK YOU SOO MUCH FOR THAT AND YOU DID MAKE ME A DRAKEIE ASWELL BUT STILL PREFER KENDRICK CZ I LOVE HIM LMAO BUT I OFC LOVE DRAKE AS WELL YOUR DRAKE OBSESSION IS ONE OF MY FAV THINGS BOUT YOU AND NOW TALKING BOUT YOUR PERSONALITY ITS JUST GOD GIFTED SOO COOL SOO FREE AND ACTULLY NON WANNABE LIKE SUM OTHERS AND YOU YOURSELF SOO SMASH LIKE BROS PRETTY AS HELL ADDING EVERYTHING TO GATHER YOU ARE PERFECT AND YEAH I DON’T CANT SAY EVERYTHING HERE BUT LOVE YAA SOO MUCHH
+TWINN HOPE
+YOU STAY FOREVER&lt;3333333333333
+LYSM
+  </p>
+
+  <button class="next-button" onclick="window.location.href='page2.html'">Next Page ?</button>
+
+  <div class="floating-container" aria-hidden="true"></div>
+
+<script>
+  const container = document.querySelector('.floating-container');
+  const colors = ['#ff5a8d', '#ff2e6f', '#ff87a3', '#d81e5b'];
+  const shapes = ['balloon', 'heart'];
+  const count = 20;
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  for(let i = 0; i < count; i++) {
+    const shape = shapes[Math.floor(Math.random() * shapes.length)];
+    const el = document.createElement('div');
+    el.classList.add(shape);
+    el.style.left = `${random(0, 100)}vw`;
+    el.style.animationDuration = `${random(8, 16)}s`;
+    el.style.animationDelay = `${random(0, 16)}s`;
+    el.style.animationName = 'floatUp';
+    el.style.opacity = 0.9;
+    container.appendChild(el);
+  }
+</script>
+</body>
+</html>
